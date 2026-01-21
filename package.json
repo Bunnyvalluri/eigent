@@ -31,7 +31,8 @@
     "test:watch": "vitest",
     "test:e2e": "vitest run --config vitest.config.ts",
     "test:coverage": "vitest run --coverage",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "build:web": "tsc && vite build --config vite.web.config.ts"
   },
   "dependencies": {
     "@electron/notarize": "^2.5.0",
