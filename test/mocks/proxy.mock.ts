@@ -54,6 +54,8 @@ const mockImplementation = {
   }),
   uploadFile: vi.fn(),
   fetchDelete: vi.fn(),
+  // Add the missing waitForBackendReady function
+  waitForBackendReady: vi.fn(() => Promise.resolve(true)),
 }
 
 // Mock both relative and alias paths
@@ -61,4 +63,4 @@ vi.mock('../../src/api/http', () => mockImplementation)
 vi.mock('@/api/http', () => mockImplementation)
 
 // Export the mocked functions for use in tests
-export const { proxyFetchGet, proxyFetchPost, fetchPost } = mockImplementation
+export const { proxyFetchGet, proxyFetchPost, fetchPost, waitForBackendReady } = mockImplementation
